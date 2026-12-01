@@ -10,7 +10,10 @@ export default function Landing() {
         <span className="pill">For organizers, clubs, and teams</span>
         <h1>Run events people <i>actually</i><br />show up to.</h1>
         <p>Create events, build a conversational registration form — one question at a time — and manage every response from a single, quiet workspace.<br />By Gopinath R</p>
-        <Link className="btn" to={s ? '/dashboard' : '/auth?mode=signup'}>Start free →</Link>
+        <div className="row" style={{ justifyContent: 'center' }}>
+          <Link className="btn" to={s ? '/dashboard' : '/auth?mode=signup'}>Start free →</Link>
+          <Link className="btn ghost" to="/f/demo">Try a sample form</Link>
+        </div>
       </section>
       <div className="wrap">
         <div className="grid">

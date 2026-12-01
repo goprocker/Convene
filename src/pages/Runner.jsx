@@ -3,6 +3,23 @@ import { useParams } from 'react-router-dom'
 import { supabase } from '../supabase'
 import { fieldsOf } from '../fields'
 
+// Built-in sample form at /f/demo (not saved to the database)
+const DEMO = {
+  title: 'HackSIST 2027 — 24-hour Hackathon',
+  description: 'Build something wild in 24 hours. Food, mentors, and prizes included. (Demo form — answers are not saved.)',
+  date: '2027-03-14',
+  venue: 'SIST Main Auditorium',
+  theme: '#1f2a6b',
+  std: { name: true, email: true, phone: true, org: true },
+  custom: [
+    { id: 'team', label: "What's your team called?", type: 'text', req: true },
+    { id: 'size', label: 'How many people are on your team?', type: 'choice', req: true, options: ['Solo', '2', '3', '4'] },
+    { id: 'track', label: 'Which track are you most excited about?', type: 'choice', req: true, options: ['AI / ML', 'Web & Mobile', 'Hardware / IoT', 'Open innovation'] },
+    { id: 'idea', label: 'Tell us a little about what you want to build.', type: 'long', req: false },
+    { id: 'tee', label: 'Pick your T-shirt size', type: 'choice', req: true, options: ['S', 'M', 'L', 'XL', 'XXL'] },
+  ],
+}
+
 export default function Runner() {
   const { id } = useParams()
   const [e, setE] = useState(undefined)
@@ -14,6 +31,7 @@ export default function Runner() {
   const inp = useRef()
 
   useEffect(() => {
+    if (id === 'demo') return setE(DEMO)
     supabase.from('events').select('*').eq('id', id).single().then(({ data }) => setE(data || null))
   }, [id])
 
@@ -39,7 +57,7 @@ export default function Runner() {
     const v = String(a[f.id] || '').trim()
     if (f.req && !v) return setErr('Please fill this in')
     if (v && f.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) return setErr("Hmm… that email doesn't look right")
-    if (i === fs.length - 1) {
+    if (i === fs.length - 1 && id !== 'demo') {
       setBusy(true)
       const { error } = await supabase.from('responses').insert({ event_id: id, answers: a })
       setBusy(false)
