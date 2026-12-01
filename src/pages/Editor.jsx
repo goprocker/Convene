@@ -8,7 +8,7 @@ export default function Editor() {
   const { id } = useParams()
   const nav = useNavigate()
   const [e, setE] = useState(null)
-  const [tab, setTab] = useState('details')
+  const [tab, setTab] = useState(new URLSearchParams(window.location.search).get('tab') || 'details')
   const [responses, setResponses] = useState([])
   const [saved, setSaved] = useState('')
   const timer = useRef()
