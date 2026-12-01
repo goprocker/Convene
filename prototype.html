@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convene — Events & Forms</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--ink:#1a1a1a;--muted:#6b6b6b;--accent:#0b6b3a;--accent-ink:#fff;--line:#e3dfd6;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+h1,h2,.serif{font-family:'Instrument Serif',serif;font-weight:400}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
+.btn{background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:6px;font-weight:600;display:inline-flex;gap:8px;align-items:center;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;border-bottom:1px solid var(--line)}
+.logo{font-family:'Instrument Serif';font-size:24px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.logo:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 24px}
+.hero{text-align:center;padding:100px 24px 60px}
+.hero h1{font-size:clamp(44px,8vw,88px);line-height:1}
+.hero p{color:var(--muted);max-width:560px;margin:24px auto 36px;font-size:18px;line-height:1.6}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;margin-bottom:24px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card h3{font-size:16px;margin-bottom:6px}.card p{color:var(--muted);font-size:14px;line-height:1.5}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+label.f{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+.inp{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.q{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-bottom:8px}
+.q .inp{flex:1}
+.tag{font-size:12px;padding:3px 8px;border-radius:4px;background:#eef5f0;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+.ev{cursor:pointer;transition:border-color .15s}.ev:hover{border-color:var(--accent)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0}
+.tabs button{padding:10px 16px;border-bottom:2px solid transparent}
+.tabs button.on{border-color:var(--accent);font-weight:600}
+/* Typeform runner */
+.tf{position:fixed;inset:0;background:var(--tfbg,#0b6b3a);color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tf .slide{width:min(720px,90vw);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.tf .slide.out{opacity:0;transform:translateY(-60px)}.tf .slide.in{opacity:0;transform:translateY(60px)}
+.tf .num{font-size:15px;opacity:.8;margin-bottom:8px}
+.tf h2{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin-bottom:10px}
+.tf .desc{opacity:.75;margin-bottom:28px;font-size:18px}
+.tf input,.tf textarea{width:100%;background:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.4);font-size:28px;padding:8px 0;color:#fff;outline:none}
+.tf input:focus,.tf textarea:focus{border-color:#fff}
+.tf input::placeholder,.tf textarea::placeholder{color:rgba(255,255,255,.4)}
+.tf .ok{background:#fff;color:var(--tfbg,#0b6b3a);padding:12px 24px;border-radius:6px;font-weight:600;margin-top:28px;font-size:18px}
+.tf .hint{font-size:13px;opacity:.7;margin-left:12px}
+.tf .choice{display:flex;gap:12px;align-items:center;width:100%;max-width:420px;padding:12px 14px;margin-bottom:10px;border:1px solid rgba(255,255,255,.5);border-radius:6px;background:rgba(255,255,255,.08);font-size:18px;text-align:left}
+.tf .choice:hover{background:rgba(255,255,255,.18)}.tf .choice.sel{background:rgba(255,255,255,.3);border-color:#fff}
+.tf .key{border:1px solid rgba(255,255,255,.6);border-radius:3px;font-size:12px;padding:1px 7px}
+.tf .err{color:#ffd1d1;margin-top:12px;font-size:15px}
+.tf .bar{position:fixed;top:0;left:0;height:4px;background:#fff;transition:width .4s}
+.tf .navs{position:fixed;right:24px;bottom:24px;display:flex;gap:2px}
+.tf .navs button{background:#fff;color:var(--tfbg);width:40px;height:36px;font-size:18px}
+.tf .navs button:first-child{border-radius:6px 0 0 6px}.tf .navs button:last-child{border-radius:0 6px 6px 0}
+.tf .close{position:fixed;left:24px;top:20px;opacity:.8;font-size:14px}
+.empty{text-align:center;color:var(--muted);padding:40px}
+@media(max-width:600px){.nav{padding:14px 16px}.wrap{padding:24px 16px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const S={get(){try{return JSON.parse(localStorage.convene)||{events:[]}}catch{return{events:[]}}},save(d){try{localStorage.convene=JSON.stringify(d)}catch{}}};
+let db=S.get();const app=document.getElementById('app');
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const STD=[{id:'name',label:"What's your full name?",type:'text',req:true},{id:'email',label:'Your email address?',type:'email',req:true},{id:'phone',label:'Phone number?',type:'tel',req:false},{id:'org',label:'Which college or organization are you from?',type:'text',req:false}];
+const THEMES=['#0b6b3a','#1f2a6b','#7a2e5c','#b4521c','#111111'];
+const go=h=>{location.hash=h};
+const nav=()=>`<div class="nav"><div class="logo" onclick="go('')">Convene</div><div class="row">${location.hash.startsWith('#/dash')||location.hash.startsWith('#/ev')?'':`<button class="btn ghost" onclick="go('/dash')">Dashboard</button>`}<button class="btn" onclick="newEvent()">New event</button></div></div>`;
+
+function landing(){app.innerHTML=nav()+`<section class="hero"><span class="pill">For organizers, clubs, and teams</span><h1>Run events people <i>actually</i><br>show up to.</h1><p>Create events, build a conversational registration form — one question at a time — and manage every response from a single, quiet workspace.</p><button class="btn" onclick="go('/dash')">Start free →</button></section><div class="wrap"><div class="grid"><div class="card"><h3>Conversational forms</h3><p>Typeform-style flow: one question per screen, keyboard-first.</p></div><div class="card"><h3>Custom form builder</h3><p>Toggle standard fields, add text, choice, number and date questions.</p></div><div class="card"><h3>Attendee dashboard</h3><p>See responses in a live table. Export to CSV anytime.</p></div></div></div>`}
+
+function dash(){app.innerHTML=nav()+`<div class="wrap"><div class="row between"><h1 style="font-size:44px">Your events</h1></div><div class="grid" style="margin-top:24px">${db.events.map(e=>`<div class="card ev" onclick="go('/ev/${e.id}')"><span class="tag">${e.responses.length} responses</span><h3 style="margin-top:10px">${esc(e.title)}</h3><p>${esc(e.date)} ${e.venue?'· '+esc(e.venue):''}</p></div>`).join('')||'<div class="empty card">No events yet. Click “New event”.</div>'}</div></div>`}
+
+function newEvent(){const e={id:uid(),title:'Untitled event',desc:'',date:'',venue:'',theme:THEMES[0],std:{name:true,email:true,phone:false,org:false},custom:[],responses:[]};db.events.unshift(e);S.save(db);go('/ev/'+e.id+'/details')}
+
+function editor(id,tab='details'){const e=db.events.find(x=>x.id===id);if(!e)return go('/dash');
+ const link=location.href.split('#')[0]+'#/f/'+e.id;
+ let body='';
+ if(tab==='details')body=`<div class="card"><label class="f">Event title</label><input class="inp" value="${esc(e.title)}" oninput="upd('${id}','title',this.value)"><label class="f">Description</label><textarea class="inp" rows="3" oninput="upd('${id}','desc',this.value)">${esc(e.desc)}</textarea><div class="grid"><div><label class="f">Date</label><input type="date" class="inp" value="${esc(e.date)}" oninput="upd('${id}','date',this.value)"></div><div><label class="f">Venue</label><input class="inp" value="${esc(e.venue)}" oninput="upd('${id}','venue',this.value)"></div></div><label class="f">Form theme</label><div class="row">${THEMES.map(t=>`<button onclick="upd('${id}','theme','${t}');render()" style="width:32px;height:32px;border-radius:50%;background:${t};outline:${e.theme===t?'3px solid #aaa':'none'};outline-offset:2px"></button>`).join('')}</div><div class="row" style="margin-top:20px"><button class="btn ghost" style="color:#b00" onclick="if(confirm('Delete event?')){db.events=db.events.filter(x=>x.id!=='${id}');S.save(db);go('/dash')}">Delete event</button></div></div>`;
+ if(tab==='form')body=`<div class="card"><h3>Standard fields</h3>${STD.map(f=>`<label class="q"><input type="checkbox" ${e.std[f.id]?'checked':''} ${f.id==='name'?'disabled':''} onchange="db.events.find(x=>x.id==='${id}').std['${f.id}']=this.checked;S.save(db)"> ${f.label}</label>`).join('')}<h3 style="margin-top:20px">Custom questions</h3><div style="margin-top:10px">${e.custom.map((q,i)=>`<div class="q"><input class="inp" value="${esc(q.label)}" placeholder="Question" oninput="cq('${id}',${i},'label',this.value)"><select class="inp" style="flex:0 0 120px" onchange="cq('${id}',${i},'type',this.value);render()">${['text','long','number','date','choice'].map(t=>`<option ${q.type===t?'selected':''}>${t}</option>`).join('')}</select><label style="font-size:13px"><input type="checkbox" ${q.req?'checked':''} onchange="cq('${id}',${i},'req',this.checked)"> req</label><button onclick="db.events.find(x=>x.id==='${id}').custom.splice(${i},1);S.save(db);render()">✕</button></div>${q.type==='choice'?`<input class="inp" style="margin:-4px 0 10px" placeholder="Options, comma separated" value="${esc((q.options||[]).join(', '))}" oninput="cq('${id}',${i},'options',this.value.split(',').map(s=>s.trim()).filter(Boolean))">`:''}`).join('')}</div><button class="btn ghost" onclick="db.events.find(x=>x.id==='${id}').custom.push({id:uid(),label:'',type:'text',req:false});S.save(db);render()">+ Add question</button></div>`;
+ if(tab==='responses'){const fs=fields(e);body=`<div class="row between" style="margin-bottom:12px"><span>${e.responses.length} responses</span><button class="btn ghost" onclick="csv('${id}')">Export CSV</button></div>${e.responses.length?`<div style="overflow:auto"><table><tr><th>When</th>${fs.map(f=>`<th>${esc(f.label)}</th>`).join('')}</tr>${e.responses.map(r=>`<tr><td>${new Date(r._t).toLocaleString()}</td>${fs.map(f=>`<td>${esc(r[f.id])}</td>`).join('')}</tr>`).join('')}</table></div>`:'<div class="empty card">No responses yet. Share your form link.</div>'}`}
+ app.innerHTML=nav()+`<div class="wrap"><a href="#/dash" style="color:var(--muted);font-size:14px">← All events</a><h1 style="font-size:44px;margin-top:8px">${esc(e.title)}</h1><div class="row" style="margin-top:12px"><input class="inp" style="flex:1;min-width:200px" readonly value="${link}"><button class="btn ghost" onclick="navigator.clipboard.writeText('${link}');this.textContent='Copied'">Copy link</button><button class="btn" onclick="go('/f/${id}')">Open form</button></div><div class="tabs">${['details','form','responses'].map(t=>`<button class="${t===tab?'on':''}" onclick="go('/ev/${id}/${t}')">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>${body}</div>`}
+function upd(id,k,v){db.events.find(x=>x.id===id)[k]=v;S.save(db)}
+function cq(id,i,k,v){db.events.find(x=>x.id===id).custom[i][k]=v;S.save(db)}
+function fields(e){return[...STD.filter(f=>e.std[f.id]),...e.custom.filter(q=>q.label)]}
+function csv(id){const e=db.events.find(x=>x.id===id),fs=fields(e);const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const out=[['Submitted',...fs.map(f=>f.label)].map(q).join(','),...e.responses.map(r=>[new Date(r._t).toISOString(),...fs.map(f=>r[f.id])].map(q).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/csv'}));a.download=e.title.replace(/\W+/g,'_')+'.csv';a.click()}
+
+/* Typeform-style runner */
+let R=null;
+function runner(id){const e=db.events.find(x=>x.id===id);if(!e){app.innerHTML='<div class="empty">Form not found.</div>';return}
+ R={e,fs:fields(e),i:-1,ans:{},err:''};drawR()}
+function drawR(dir){const {e,fs,i}=R;const total=fs.length;
+ let inner;
+ if(i===-1)inner=`<h2>${esc(e.title)}</h2><p class="desc">${esc(e.desc)||'Register in under a minute.'}${e.date?`<br>${esc(e.date)}`:''}${e.venue?' · '+esc(e.venue):''}</p><button class="ok" onclick="next()">Register</button><span class="hint">press <b>Enter ↵</b></span>`;
+ else if(i>=total)inner=`<h2>You're in! 🎉</h2><p class="desc">Thanks for registering for ${esc(e.title)}.</p><button class="ok" onclick="runner('${e.id}')">Submit another</button>`;
+ else{const f=fs[i],v=R.ans[f.id]??'';let field;
+  if(f.type==='choice')field=(f.options||[]).map((o,k)=>`<button class="choice ${v===o?'sel':''}" onclick="pick(${k})"><span class="key">${String.fromCharCode(65+k)}</span>${esc(o)}</button>`).join('');
+  else if(f.type==='long')field=`<textarea id="ai" rows="2" placeholder="Type your answer here...">${esc(v)}</textarea>`;
+  else field=`<input id="ai" type="${f.type==='number'?'number':f.type==='date'?'date':f.type==='email'?'email':f.type==='tel'?'tel':'text'}" placeholder="Type your answer here..." value="${esc(v)}">`;
+  inner=`<div class="num">${i+1} → ${f.req?'<span style="opacity:.7">*required</span>':''}</div><h2>${esc(f.label)}</h2><div style="margin-top:24px">${field}</div>${R.err?`<div class="err">⚠ ${R.err}</div>`:''}${f.type==='choice'?'':`<button class="ok" onclick="next()">${i===total-1?'Submit':'OK ✓'}</button><span class="hint">press <b>Enter ↵</b>${f.type==='long'?' · Shift+Enter for new line':''}</span>`}`}
+ app.innerHTML=`<div class="tf" style="--tfbg:${e.theme}"><div class="bar" style="width:${i<0?0:Math.min(100,i/total*100)}%"></div><a class="close" href="#/ev/${e.id}/form">✕ Exit</a><div class="slide ${dir||''}" id="sl">${inner}</div>${i>=0&&i<total?`<div class="navs"><button onclick="prev()">↑</button><button onclick="next()">↓</button></div>`:''}</div>`;
+ requestAnimationFrame(()=>{const s=document.getElementById('sl');s.classList.remove('in','out');const a=document.getElementById('ai');a&&a.focus()})}
+function save(){const f=R.fs[R.i],a=document.getElementById('ai');if(f&&a)R.ans[f.id]=a.value.trim()}
+function valid(){const f=R.fs[R.i];if(!f)return true;const v=R.ans[f.id]||'';
+ if(f.req&&!v){R.err='Please fill this in';return false}
+ if(v&&f.type==='email'&&!/^\S+@\S+\.\S+$/.test(v)){R.err="Hmm… that email doesn't look right";return false}
+ R.err='';return true}
+function next(){save();if(R.i>=R.fs.length)return;if(!valid())return drawR();
+ R.i++;if(R.i===R.fs.length){R.e.responses.unshift({...R.ans,_t:Date.now()});S.save(db)}
+ transition('in')}
+function prev(){save();if(R.i>0){R.i--;R.err='';transition('out')}}
+function transition(cls){const s=document.getElementById('sl');s.classList.add(cls==='in'?'out':'in');setTimeout(()=>drawR(cls),250)}
+function pick(k){const f=R.fs[R.i];R.ans[f.id]=f.options[k];drawR();setTimeout(next,300)}
+addEventListener('keydown',ev=>{if(!R||!location.hash.startsWith('#/f/'))return;const f=R.fs[R.i];
+ if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();next()}
+ else if(f&&f.type==='choice'&&/^[a-z]$/i.test(ev.key)){const k=ev.key.toUpperCase().charCodeAt(0)-65;if(f.options&&f.options[k])pick(k)}});
+
+function render(){const h=location.hash.slice(1)||'';const p=h.split('/').filter(Boolean);R=null;
+ if(!p.length)landing();else if(p[0]==='dash')dash();else if(p[0]==='ev')editor(p[1],p[2]);else if(p[0]==='f')runner(p[1]);else landing();window.scrollTo(0,0)}
+addEventListener('hashchange',()=>{db=S.get();render()});render();
+</script>
+</body>
+</html>
