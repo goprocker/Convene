@@ -20,7 +20,7 @@ Return ONLY JSON of this shape:
  "custom": [{"label": string, "type": "text"|"long"|"number"|"date"|"choice", "req": boolean, "options"?: string[]}]}
 Rules: std covers name/email/phone/college-or-organization, so never repeat those in custom.
 Write each label as a warm, direct question. Use "choice" with 2-6 options when answers are categorical.
-Keep custom to at most 8 questions. Only fill date/venue if the prompt states them.`
+Keep custom to at most 20 questions. Only fill date/venue if the prompt states them.`
 
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
@@ -32,7 +32,7 @@ Deno.serve(async req => {
     if (!user) return json({ error: 'Sign in required' }, 401)
 
     const { prompt } = await req.json()
-    if (!prompt || typeof prompt !== 'string' || prompt.length > 2000) return json({ error: 'Prompt must be 1-2000 characters' }, 400)
+    if (!prompt || typeof prompt !== 'string' || prompt.length > 20000) return json({ error: 'Prompt must be 1-20000 characters' }, 400)
 
     const key = Deno.env.get('AI_API_KEY')
     if (!key) return json({ error: 'AI_API_KEY secret is not set' }, 500)
@@ -57,7 +57,7 @@ Deno.serve(async req => {
       venue: String(out.venue || '').slice(0, 200),
       date: /^\d{4}-\d{2}-\d{2}$/.test(out.date) ? out.date : null,
       std: { name: true, email: out.std?.email !== false, phone: !!out.std?.phone, org: !!out.std?.org },
-      custom: (Array.isArray(out.custom) ? out.custom : []).slice(0, 12).map((q: any) => ({
+      custom: (Array.isArray(out.custom) ? out.custom : []).slice(0, 25).map((q: any) => ({
         id: crypto.randomUUID().slice(0, 8),
         label: String(q.label || '').slice(0, 300),
         type: types.includes(q.type) ? q.type : 'text',
